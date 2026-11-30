@@ -682,16 +682,17 @@ async function generateInvoicePdfBuffer(inv) {
     doc.font('Helvetica').fontSize(8).fillColor('#334155');
     doc.text('Date:', 380, 62, { width: 80, align: 'right' }); doc.font('Helvetica-Bold').text(inv.date, 465, 62);
     doc.font('Helvetica').text('Invoice #:', 380, 76, { width: 80, align: 'right' }); doc.font('Helvetica-Bold').text(String(inv.invoiceNo), 465, 76);
+    doc.font('Helvetica').text('NTN :', 380, 90, { width: 80, align: 'right' }); doc.font('Helvetica-Bold').text('H129554', 465, 90);
     // Divider
-    doc.moveTo(32, 92).lineTo(563, 92).strokeColor('#E2E8F0').lineWidth(0.5).stroke();
+    doc.moveTo(32, 106).lineTo(563, 106).strokeColor('#E2E8F0').lineWidth(0.5).stroke();
     // Bill To
-    doc.font('Helvetica-Bold').fontSize(8).fillColor('#0E4D2A').text('Bill To:', 32, 100);
-    doc.font('Helvetica').fontSize(9).fillColor('#0F172A').text(inv.client || 'Walk-in Client', 32, 112);
-    doc.fontSize(7).fillColor('#475569').text('Client', 32, 126);
+    doc.font('Helvetica-Bold').fontSize(8).fillColor('#0E4D2A').text('Bill To:', 32, 114);
+    doc.font('Helvetica').fontSize(9).fillColor('#0F172A').text(inv.client || 'Walk-in Client', 32, 126);
+    doc.fontSize(7).fillColor('#475569').text('Client', 32, 140);
     // Ship/extra info placeholder to match template spacing
-    doc.fontSize(7).fillColor('#64748B').text('Payment Terms: 30 Days', 400, 112, { align: 'right' });
+    doc.fontSize(7).fillColor('#64748B').text('Payment Terms: 30 Days', 400, 126, { align: 'right' });
     // Sales Details header (light)
-    const sdTop=142; doc.rect(32, sdTop, 531, 14).fill('#F1F5F9'); doc.strokeColor('#E2E8F0').rect(32, sdTop, 531, 14).stroke();
+    const sdTop=156; doc.rect(32, sdTop, 531, 14).fill('#F1F5F9'); doc.strokeColor('#E2E8F0').rect(32, sdTop, 531, 14).stroke();
     doc.fillColor('#475569').font('Helvetica-Bold').fontSize(6).text('Job', 36, sdTop+5, { width: 80 }); doc.text('Shipping Method', 120, sdTop+5, { width: 90 });
     doc.text('Shipping Terms', 210, sdTop+5, { width: 90 }); doc.text('Delivery Date', 300, sdTop+5, { width: 80 });
     doc.text('Payment Terms', 380, sdTop+5, { width: 80 }); doc.text('Due Date', 460, sdTop+5, { width: 80 });
@@ -743,7 +744,7 @@ async function generateInvoiceExcelBuffer(inv) {
   const hasMulti = inv.items && inv.items.length>0;
   const subtotal = hasMulti ? inv.items.reduce((s,it)=> s + (Number(it.qty)||0)*(Number(it.rate)||0), 0) : (Number(inv.qty)||0)*(Number(inv.rate)||0);
   const words=numberToWords(subtotal);
-  const data={ date: inv.date, invoiceNo: String(inv.invoiceNo), client: inv.client||'Walk-in Client', words, items: hasMulti ? inv.items : [{brand: inv.brand||'', description: inv.description, qty: inv.qty, rate: inv.rate, disc: 0}] };
+  const data={ date: inv.date, invoiceNo: String(inv.invoiceNo), ntn: 'H129554', client: inv.client||'Walk-in Client', words, items: hasMulti ? inv.items : [{brand: inv.brand||'', description: inv.description, qty: inv.qty, rate: inv.rate, disc: 0}] };
   const templatePath = path.join(__dirname, 'template.xlsm');
   const tmpOut = path.join(os.tmpdir(), `inv_${Date.now()}_${inv.invoiceNo}.xlsx`);
   // Try python3 first (Linux), then python (Windows), then py
@@ -780,7 +781,7 @@ async function generateInvoiceExcelBuffer(inv) {
     }
     ws.getRow(18).height=18;
   }catch{}
-  ws.getCell('H6').value=inv.date; ws.getCell('H7').value=String(inv.invoiceNo); ws.getCell('F10').value=inv.client||'Walk-in Client';
+  ws.getCell('H6').value=inv.date; ws.getCell('H7').value=String(inv.invoiceNo); ws.getCell('G8').value='NTN :'; ws.getCell('H8').value='H129554'; ws.getCell('F10').value=inv.client||'Walk-in Client';
   const fItems = hasMulti ? inv.items : [{brand: inv.brand||'', description: inv.description, qty: inv.qty, rate: inv.rate, disc:0}];
   const sub = fItems.reduce((s,it)=> s + (Number(it.qty)||0)*(Number(it.rate)||0), 0);
   fItems.forEach((it,i)=>{
