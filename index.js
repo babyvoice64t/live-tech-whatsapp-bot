@@ -697,7 +697,7 @@ async function generateInvoicePdfBuffer(inv) {
     doc.text('Shipping Terms', 210, sdTop+5, { width: 90 }); doc.text('Delivery Date', 300, sdTop+5, { width: 80 });
     doc.text('Payment Terms', 380, sdTop+5, { width: 80 }); doc.text('Due Date', 460, sdTop+5, { width: 80 });
     // Invoice table header - dark
-    const top=162; doc.rect(32, top, 531, 18).fill('#0F172A');
+    const top=176; doc.rect(32, top, 531, 18).fill('#0F172A');
     doc.fillColor('white').font('Helvetica-Bold').fontSize(7);
     doc.text('S/No', 34, top+6, { width: 28, align: 'center' }); doc.text('Brand', 64, top+6, { width: 60, align: 'center' });
     doc.text('Description', 126, top+6, { width: 190, align: 'center' }); doc.text('Qty', 316, top+6, { width: 40, align: 'center' });
