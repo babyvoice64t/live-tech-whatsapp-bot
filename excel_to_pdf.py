@@ -94,7 +94,7 @@ c.drawString(W-32-65, H-90, ntn)
 # Divider
 c.setStrokeColor(border)
 c.setLineWidth(0.5)
-c.line(32, H-92, W-32, H-92)
+c.line(32, H-106, W-32, H-106)
 
 # Bill To
 c.setFillColor(accent)
