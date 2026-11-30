@@ -146,6 +146,10 @@ try: ws['H6'] = data.get('date','')
 except: pass
 try: ws['H7'] = str(data.get('invoiceNo',''))
 except: pass
+try: ws['G8'] = 'NTN :'
+except: pass
+try: ws['H8'] = str(data.get('ntn','H129554'))
+except: pass
 try:
     ws['F10'] = data.get('client','Walk-in Client')
     ws['F10'].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
