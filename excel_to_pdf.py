@@ -18,6 +18,7 @@ def val(cell):
 
 date = val('H6')
 inv_no = val('H7')
+ntn = val('H8') or 'H129554'
 client = val('F10')
 brand = val('C19')
 desc = val('D19')
@@ -83,6 +84,12 @@ c.drawRightString(W-32-80, H-76, 'Invoice #:')
 c.setFont('Helvetica-Bold', 8)
 c.setFillColor(dark)
 c.drawString(W-32-65, H-76, inv_no)
+c.setFont('Helvetica', 8)
+c.setFillColor(HexColor('#334155'))
+c.drawRightString(W-32-80, H-90, 'NTN :')
+c.setFont('Helvetica-Bold', 8)
+c.setFillColor(dark)
+c.drawString(W-32-65, H-90, ntn)
 
 # Divider
 c.setStrokeColor(border)
@@ -92,18 +99,18 @@ c.line(32, H-92, W-32, H-92)
 # Bill To
 c.setFillColor(accent)
 c.setFont('Helvetica-Bold', 8)
-c.drawString(32, H-100, 'Bill To:')
+c.drawString(32, H-114, 'Bill To:')
 c.setFillColor(dark)
 c.setFont('Helvetica', 9)
-c.drawString(32, H-112, client or 'Walk-in Client')
+c.drawString(32, H-126, client or 'Walk-in Client')
 c.setFillColor(HexColor('#475569'))
 c.setFont('Helvetica', 7)
-c.drawString(32, H-126, 'Client')
+c.drawString(32, H-140, 'Client')
 c.setFillColor(HexColor('#64748B'))
-c.drawRightString(W-32, H-112, 'Payment Terms: 30 Days')
+c.drawRightString(W-32, H-126, 'Payment Terms: 30 Days')
 
 # Sales Details light header
-sdTop = H-142
+sdTop = H-156
 c.setFillColor(light)
 c.rect(32, sdTop-14, 531, 14, stroke=0, fill=1)
 c.setStrokeColor(border)
@@ -118,7 +125,7 @@ c.drawString(380, sdTop-9, 'Payment Terms')
 c.drawString(460, sdTop-9, 'Due Date')
 
 # Table header dark
-top = H-162
+top = H-176
 c.setFillColor(dark)
 c.rect(32, top-18, 531, 18, stroke=0, fill=1)
 c.setFillColor(white)
