@@ -4,6 +4,7 @@ import makeWASocket, {
   DisconnectReason,
   makeCacheableSignalKeyStore,
   fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
   Browsers,
   isJidBroadcast,
   isLidUser,
@@ -1215,8 +1216,16 @@ async function startBot() {
   // Local session na ho to pehle Cloudinary backup se restore (deploy/restart par QR nahi mangega)
   await sessionBackup.restoreIfNeeded();
   const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
-  const { version } = await fetchLatestBaileysVersion();
-  console.log(`📦 Baileys version: ${version.join('.')}`);
+  // WA Web ki ASLI current version web.whatsapp.com se lo — Baileys repo wali
+  // version peeche reh jati hai, WhatsApp use 405 se reject kar deta hai (QR bhi nahi banta)
+  let version;
+  const waVer = await fetchLatestWaWebVersion().catch(() => null);
+  if (waVer?.isLatest) version = waVer.version;
+  if (!version) {
+    const bVer = await fetchLatestBaileysVersion().catch(() => null);
+    if (bVer?.version) version = bVer.version;
+  }
+  console.log(`📦 WA version: ${version ? version.join('.') : 'bundled default'}`);
 
   sock = makeWASocket({
     version,
@@ -1280,6 +1289,7 @@ async function startBot() {
         try { fs.rmSync(path.join(__dirname, 'auth_info'), { recursive: true, force: true }); } catch {}
         await sessionBackup.wipeRemote(); // dead session cloud se bhi hata do, warna restore hota rahega
         console.log('🔴 Logged out — deleted auth_info, need new QR');
+        setTimeout(() => startBot(), 2000); // fresh socket khud chalega — naya QR khud banega
       } else {
         if (reconnectAttempts >= MAX_RECONNECT) {
           console.log('⛔ Max reconnect reached, waiting for manual reset');
